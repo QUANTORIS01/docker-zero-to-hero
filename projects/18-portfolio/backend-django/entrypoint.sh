@@ -4,6 +4,7 @@ set -e
 if [ "$(id -u)" = "0" ]; then
     echo "Fixing volume permissions..."
     chown -R appuser:appuser /app/staticfiles
+    chown -R appuser:appuser /app/media
     exec gosu appuser "$0" "$@"
 fi
 

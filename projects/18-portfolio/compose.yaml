@@ -49,6 +49,7 @@ services:
     environment: *django_env
     volumes:
       - static_files:/app/staticfiles
+      - media_files:/app/media 
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -68,8 +69,11 @@ services:
       context: ./frontend-react
     ports:
       - "127.0.0.1:8093:80"
+    environment:
+      - BACKEND_HOST=backend
     volumes:
       - static_files:/app/staticfiles:ro
+      - media_files:/app/media:ro
     depends_on:
       backend:
         condition: service_healthy
@@ -78,3 +82,4 @@ services:
 volumes:
   postgres_data:
   static_files:
+  media_files: 

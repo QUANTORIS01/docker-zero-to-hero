@@ -16,12 +16,11 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-RUN mkdir -p /app/staticfiles \
+RUN mkdir -p /app/staticfiles /app/media \
     && useradd --create-home --shell /bin/bash appuser \
     && chown -R appuser:appuser /app \
     && chmod +x /app/entrypoint.sh
 
-USER appuser
 EXPOSE 8000
 
 ENTRYPOINT ["/app/entrypoint.sh"]
