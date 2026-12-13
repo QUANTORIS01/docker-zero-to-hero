@@ -752,11 +752,7 @@ services:
 
 ### قانون طلایی این درس:
 
-<div align='center' dir='rtl'>
-
 **«کد رو یه جا build کن (GitHub Actions)، همه‌جا pull کن (production).»**
-
-</div>
 
 با GitHub Actions، این قانون **خودکار** می‌شه.
 
